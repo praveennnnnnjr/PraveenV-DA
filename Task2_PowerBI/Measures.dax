@@ -1,0 +1,10 @@
+// Create these as separate measures in Orders
+Total Sales = SUM(Orders[Sales])
+Total Profit = SUM(Orders[Profit])
+Total Orders = DISTINCTCOUNT(Orders[Order ID])
+Profit Margin % = DIVIDE([Total Profit], [Total Sales], 0)
+Prior Year Sales = CALCULATE([Total Sales], SAMEPERIODLASTYEAR(DimDate[Date]))
+YoY Sales Growth % = DIVIDE([Total Sales] - [Prior Year Sales], [Prior Year Sales])
+
+// Create as a separate calculated table
+DimDate = ADDCOLUMNS(CALENDAR(MIN(Orders[Order Date]), MAX(Orders[Order Date])), "Year", YEAR([Date]), "Month Number", MONTH([Date]), "Year Month", FORMAT([Date], "yyyy-MM"))
